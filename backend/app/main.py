@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
+from app.create_admin import ensure_admin_from_env
 from app.database import initialize_database
 from app.routes import admin, auth, career_visa, payments_and_ads
 
@@ -11,6 +12,7 @@ from app.routes import admin, auth, career_visa, payments_and_ads
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     initialize_database()
+    ensure_admin_from_env()
     yield
 
 

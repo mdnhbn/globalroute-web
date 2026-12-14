@@ -35,6 +35,14 @@ class Settings(BaseSettings):
     GOOGLE_CLIENT_SECRET: str = Field(default="", repr=False)
     GOOGLE_OAUTH_REDIRECT_URI: str = ""
 
+    # Optional first-administrator bootstrap for hosts without shell access
+    # (e.g. Render free tier). When both are set, startup creates the admin
+    # account if it does not exist yet; existing accounts are never changed.
+    # Remove ADMIN_PASSWORD from the environment after the first sign-in.
+    ADMIN_EMAIL: str = ""
+    ADMIN_PASSWORD: str = Field(default="", repr=False)
+    ADMIN_NAME: str = "GlobalRoute Admin"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

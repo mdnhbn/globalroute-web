@@ -1,9 +1,29 @@
+# GlobalRoute backend Blueprint.
+# The frontend is deployed on Vercel (https://globalroute-web.vercel.app/),
+# so this Blueprint only creates the FastAPI backend and its PostgreSQL
+# database. Apply it from Render Dashboard -> New -> Blueprint, pointing at
+# this repository. Render prompts for the `sync: false` values below:
+# set ADMIN_EMAIL / ADMIN_PASSWORD yourself (first administrator, created on
+# first boot); SMTP and Google values may be left blank and added later in
+# the service's Environment tab.
+#
+# NOTE: Render's free PostgreSQL expires 30 days after creation. Before it
+# expires, migrate to a paid Render database or an external provider such as
+# Neon and update DATABASE_URL, otherwise all account data is deleted.
+databases:
+  - name: globalroute-db
+    plan: free
+    region: singapore
+    databaseName: globalroute
+    user: globalroute
+
 services:
   - type: web
     name: globalroute-backend
     runtime: python
     plan: free
     region: singapore
+    branch: main
     rootDir: backend
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
@@ -12,11 +32,23 @@ services:
       - key: APP_ENV
         value: production
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: globalroute-db
+          property: connectionString
       - key: SECRET_KEY
         generateValue: true
       - key: FRONTEND_URL
+        value: https://globalroute-web.vercel.app
+      # First administrator, created on first boot if the account does not
+      # exist yet. The password must be 16-128 characters. After the first
+      # successful admin sign-in, remove ADMIN_PASSWORD from the service
+      # environment (existing accounts are never modified by the bootstrap).
+      - key: ADMIN_EMAIL
         sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      # Optional: email verification codes (registration stays unavailable
+      # until SMTP_HOST and SMTP_FROM_EMAIL are set).
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
@@ -29,23 +61,11 @@ services:
         sync: false
       - key: SMTP_USE_SSL
         value: 'false'
+      # Optional: Google sign-in. Register the exact callback
+      # https://<backend-host>/api/v1/auth/google/callback in Google Cloud.
       - key: GOOGLE_CLIENT_ID
         sync: false
       - key: GOOGLE_CLIENT_SECRET
         sync: false
       - key: GOOGLE_OAUTH_REDIRECT_URI
-        sync: false
-
-  - type: web
-    name: globalroute-web
-    runtime: static
-    rootDir: frontend
-    buildCommand: npm ci && npm run build
-    staticPublishPath: out
-    envVars:
-      - key: NODE_VERSION
-        value: '24'
-      - key: NEXT_STATIC_EXPORT
-        value: '1'
-      - key: NEXT_PUBLIC_API_BASE_URL
         sync: false
