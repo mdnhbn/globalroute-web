@@ -16,7 +16,7 @@ interface PaymentMethodItem {
   instructions: string;
 }
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "https://globalroute-backend.onrender.com/api/v1";
 
 export default function RegisterPage() {
   const router = useRouter();

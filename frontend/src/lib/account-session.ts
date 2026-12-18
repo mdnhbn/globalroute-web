@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:8000/api/v1").replace(/\/+$/, "");
+export const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://globalroute-backend.onrender.com/api/v1").replace(/\/+$/, "");
 
 export type AccountRole = "individual" | "agency" | "admin";
 export type AccountStatus = "active" | "pending_verification" | "rejected" | "suspended";
