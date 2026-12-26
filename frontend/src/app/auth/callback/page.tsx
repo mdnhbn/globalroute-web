@@ -20,11 +20,11 @@ export default function AuthCallbackPage() {
     const params = new URLSearchParams(window.location.hash.slice(1));
     const token = params.get("access_token");
     const locale = params.get("locale");
-    if (locale) setLocale(locale);
+    if (locale) queueMicrotask(() => setLocale(locale));
     window.history.replaceState(null, "", "/auth/callback");
 
     if (!token) {
-      if (active) setHasError(true);
+      queueMicrotask(() => { if (active) setHasError(true); });
       return () => { active = false; };
     }
 

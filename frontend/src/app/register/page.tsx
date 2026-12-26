@@ -26,7 +26,8 @@ export default function RegisterPage() {
   const [email, setEmail] = useState("");
   const [whatsappNumber, setWhatsappNumber] = useState("");
   const [country, setCountry] = useState("Bangladesh");
-  const [preferredLanguage, setPreferredLanguage] = useState("bn");
+  const [chosenLanguage, setChosenLanguage] = useState<string | null>(null);
+  const preferredLanguage = chosenLanguage ?? locale;
   const [password, setPassword] = useState("");
 
   // Agency ডকুমেন্ট ও তথ্য
@@ -49,8 +50,6 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false);
   const [resultBanner, setResultBanner] = useState<string>("");
   const [errorBanner, setErrorBanner] = useState<string>("");
-
-  useEffect(() => setPreferredLanguage(locale), [locale]);
 
   useEffect(() => {
     if (accountType !== "agency") return;
@@ -133,7 +132,7 @@ export default function RegisterPage() {
     <main className="mx-auto max-w-3xl px-4 py-8">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-slate-900">{t("register.title")}</h1>
-        <LanguageSwitcher onChange={(loc) => setPreferredLanguage(loc)} />
+        <LanguageSwitcher onChange={(loc) => setChosenLanguage(loc)} />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">

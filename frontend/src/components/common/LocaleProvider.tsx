@@ -35,12 +35,16 @@ export function LocaleProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
-      if (saved) setLocale(saved);
-    } catch {
-      // The default locale remains usable when browser storage is unavailable.
-    }
+    // Read the saved locale after mount (external browser storage), deferred
+    // to a microtask so it does not cascade renders during the effect.
+    queueMicrotask(() => {
+      try {
+        const saved = window.localStorage.getItem(LOCALE_STORAGE_KEY);
+        if (saved) setLocale(saved);
+      } catch {
+        // The default locale remains usable when browser storage is unavailable.
+      }
+    });
   }, [setLocale]);
 
   useEffect(() => {

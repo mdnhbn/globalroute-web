@@ -33,8 +33,10 @@ export default function LoginPage() {
     const oauthError = params.get("oauth_error");
     if (!oauthError) return;
     const returnedLocale = params.get("locale");
-    if (returnedLocale) setLocale(returnedLocale);
-    setErrorNotice(oauthError === "google_unavailable" ? t("login.googleUnavailable") : t("login.googleFailed"));
+    queueMicrotask(() => {
+      if (returnedLocale) setLocale(returnedLocale);
+      setErrorNotice(oauthError === "google_unavailable" ? t("login.googleUnavailable") : t("login.googleFailed"));
+    });
     window.history.replaceState(null, "", "/login");
   }, [setLocale, t]);
 

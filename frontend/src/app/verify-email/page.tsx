@@ -17,9 +17,11 @@ export default function VerifyEmailPage() {
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
-    setEmail(query.get("email") || "");
     const requestedLocale = query.get("locale");
-    if (requestedLocale) setLocale(requestedLocale);
+    queueMicrotask(() => {
+      setEmail(query.get("email") || "");
+      if (requestedLocale) setLocale(requestedLocale);
+    });
   }, [setLocale]);
 
   async function handleVerify(event: React.FormEvent) {
